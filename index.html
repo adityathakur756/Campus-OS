@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus OS — Your Campus. One OS.</title>
+    <meta name="description"
+          content="Campus OS — Your Campus. One OS. A modern student campus companion.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     SVG ICON SYSTEM
+========================================================= -->
+<svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="2"/>
+        <rect x="14" y="3" width="7" height="7" rx="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="2"/>
+        <rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+
+    <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V21h14V9.5"/>
+        <path d="M9 21v-7h6v7"/>
+    </symbol>
+
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3"/>
+        <path d="M16 3v4M8 3v4M3 10h18"/>
+    </symbol>
+
+    <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/>
+        <path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/>
+    </symbol>
+
+    <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20V7"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+    </symbol>
+
+    <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+    </symbol>
+
+    <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/>
+        <path d="M9 3v15M15 6v15"/>
+    </symbol>
+
+    <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+    </symbol>
+
+    <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V20h-2v-.49a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-1.55-1H7v-2h.85a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88L9 9.06l1.42-1.42.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1-1.55V6h2v.49a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19.4 11c.14.6.68 1 1.3 1H21v2h-.3c-.62 0-1.16.4-1.3 1z"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.8"/>
+        <path d="m16 16 5 5"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+
+    <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+
+    <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/>
+    </symbol>
+
+    <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+
+    <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4z"/>
+    </symbol>
+
+    <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M4 6h16M7 12h10M10 18h4"/>
+    </symbol>
+
+    <symbol id="i-more" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1"/>
+        <circle cx="12" cy="12" r="1"/>
+        <circle cx="19" cy="12" r="1"/>
+    </symbol>
+</svg>
+
+
+<!-- =========================================================
+     WELCOME SCREEN
+========================================================= -->
+<section id="welcomeScreen" class="welcome-screen">
+
+    <div class="welcome-orb orb-one"></div>
+    <div class="welcome-orb orb-two"></div>
+    <div class="welcome-grid"></div>
+
+    <div class="welcome-content">
+
+        <div class="welcome-logo">
+            <div class="brand-mark large">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div>
+                <strong>Campus OS</strong>
+                <small>Student Operating System</small>
+            </div>
+        </div>
+
+        <div class="welcome-campus-art">
+            <div class="campus-sun"></div>
+
+            <div class="campus-building">
+                <div class="building-roof"></div>
+
+                <div class="building-body">
+                    <div class="building-column"></div>
+                    <div class="building-column"></div>
+                    <div class="building-column"></div>
+                    <div class="building-column"></div>
+                </div>
+            </div>
+
+            <div class="campus-tree tree-one"></div>
+            <div class="campus-tree tree-two"></div>
+            <div class="campus-tree tree-three"></div>
+        </div>
+
+        <h1>Your Campus. <span>One OS.</span></h1>
+
+        <p>
+            Everything you need for your campus life,
+            in one place.
+        </p>
+
+        <div class="welcome-actions">
+            <button class="primary-btn" id="getStartedBtn">
+                Get Started
+                <svg><use href="#i-arrow"></use></svg>
+            </button>
+
+            <button class="secondary-btn" id="exploreBtn">
+                Explore Campus OS
+            </button>
+        </div>
+
+        <div class="welcome-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="sidebar-brand">
+                <div class="brand-mark">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="brand-text">
+                    <strong>Campus OS</strong>
+                    <small>Your campus companion</small>
+                </div>
+            </div>
+
+            <button class="collapse-btn" id="collapseSidebar">
+                <svg><use href="#i-menu"></use></svg>
+            </button>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-label">Workspace</div>
+
+            <button class="nav-item active" data-page="home">
+                <svg><use href="#i-home"></use></svg>
+                <span>Home</span>
+            </button>
+
+            <button class="nav-item" data-page="timetable">
+                <svg><use href="#i-calendar"></use></svg>
+                <span>Timetable</span>
+            </button>
+
+            <button class="nav-item" data-page="subjects">
+                <svg><use href="#i-book"></use></svg>
+                <span>Subjects</span>
+            </button>
+
+            <button class="nav-item" data-page="attendance">
+                <svg><use href="#i-chart"></use></svg>
+                <span>Attendance</span>
+            </button>
+
+            <button class="nav-item" data-page="assignments">
+                <svg><use href="#i-check"></use></svg>
+                <span>Assignments</span>
+                <em>3</em>
+            </button>
+
+            <button class="nav-item" data-page="notices">
+                <svg><use href="#i-bell"></use></svg>
+                <span>Notices</span>
+            </button>
+
+            <button class="nav-item" data-page="events">
+                <svg><use href="#i-calendar"></use></svg>
+                <span>Events</span>
+            </button>
+
+            <button class="nav-item" data-page="campus">
+                <svg><use href="#i-map"></use></svg>
+                <span>Campus</span>
+            </button>
+
+            <div class="nav-label">Personal</div>
+
+            <button class="nav-item" data-page="profile">
+                <svg><use href="#i-user"></use></svg>
+                <span>Profile</span>
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <svg><use href="#i-settings"></use></svg>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-mini-card">
+                <div class="mini-icon">
+                    <svg><use href="#i-sun"></use></svg>
+                </div>
+
+                <div>
+                    <strong id="sidebarDate">Today</strong>
+                    <span id="sidebarTime">--:--</span>
+                </div>
+            </div>
+
+            <div class="profile-mini" data-page="profile">
+                <div class="avatar">AP</div>
+
+                <div class="profile-mini-info">
+                    <strong>Aditya</strong>
+                    <span>CSE · Semester 3</span>
+                </div>
+
+                <svg><use href="#i-more"></use></svg>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                <svg><use href="#i-menu"></use></svg>
+            </button>
+
+            <div class="mobile-brand">
+                <div class="brand-mark small">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <strong>Campus OS</strong>
+            </div>
+
+            <div class="global-search">
+                <svg><use href="#i-search"></use></svg>
+                <input
+                    type="search"
+                    id="globalSearch"
+                    placeholder="Search anything..."
+                    autocomplete="off"
+                >
+                <kbd>⌘ K</kbd>
+
+                <div id="searchResults" class="search-results hidden"></div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-btn" id="notificationBtn">
+                    <svg><use href="#i-bell"></use></svg>
+                    <i></i>
+                </button>
+
+                <button class="icon-btn" data-page="settings">
+                    <svg><use href="#i-settings"></use></svg>
+                </button>
+
+                <button class="top-avatar" data-page="profile">AP</button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="page-container">
+
+            <!-- =================================================
+                 HOME
+            ================================================= -->
+            <section id="page-home" class="page active-page">
+
+                <div class="page-heading dashboard-heading">
+
+                    <div>
+                        <span class="eyebrow">STUDENT DASHBOARD</span>
+                        <h1 id="greeting">Good Morning, Aditya 👋</h1>
+                        <p id="currentDate">
+                            Friday, 4 September
+                        </p>
+                    </div>
+
+                    <button class="outline-btn" data-page="timetable">
+                        View timetable
+                        <svg><use href="#i-arrow"></use></svg>
+                    </button>
+
+                </div>
+
+
+                <!-- HERO -->
+                <div class="dashboard-hero">
+
+                    <div class="hero-copy">
+                        <span class="hero-label">TODAY'S SCHEDULE</span>
+
+                        <h2>
+                            2 Classes
+                            <br>
+                            <span>Today</span>
+                        </h2>
+
+                        <p>
+                            Stay focused and make it count.
+                        </p>
+
+                        <button class="hero-btn" data-page="timetable">
+                            View schedule
+                            <svg><use href="#i-arrow"></use></svg>
+                        </button>
+                    </div>
+
+                    <div class="hero-illustration">
+
+                        <div class="hero-calendar">
+                            <div class="calendar-top"></div>
+                            <div class="calendar-grid">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <div class="floating-clock">09:00</div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACCESS -->
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SHORTCUTS</span>
+                        <h2>Quick Access</h2>
+                    </div>
+
+                    <button class="text-btn" data-page="settings">
+                        Customize
+                    </button>
+                </div>
+
+                <div class="quick-grid">
+
+                    <button class="quick-card" data-page="timetable">
+                        <span class="quick-icon purple">
+                            <svg><use href="#i-calendar"></use></svg>
+                        </span>
+                        <strong>Timetable</strong>
+                        <small>Today's classes</small>
+                    </button>
+
+                    <button class="quick-card" data-page="subjects">
+                        <span class="quick-icon green">
+                            <svg><use href="#i-book"></use></svg>
+                        </span>
+                        <strong>Subjects</strong>
+                        <small>4 active courses</small>
+                    </button>
+
+                    <button class="quick-card" data-page="assignments">
+                        <span class="quick-icon orange">
+                            <svg><use href="#i-check"></use></svg>
+                        </span>
+                        <strong>Assignments</strong>
+                        <small>3 pending</small>
+                    </button>
+
+                    <button class="quick-card" data-page="notices">
+                        <span class="quick-icon pink">
+                            <svg><use href="#i-bell"></use></svg>
+                        </span>
+                        <strong>Notices</strong>
+                        <small>2 unread</small>
+                    </button>
+
+                    <button class="quick-card" data-page="events">
+                        <span class="quick-icon blue">
+                            <svg><use href="#i-calendar"></use></svg>
+                        </span>
+                        <strong>Events</strong>
+                        <small>5 upcoming</small>
+                    </button>
+
+                    <button class="quick-card" data-page="campus">
+                        <span class="quick-icon teal">
+                            <svg><use href="#i-map"></use></svg>
+                        </span>
+                        <strong>Campus</strong>
+                        <small>Explore places</small>
+                    </button>
+
+                </div>
+
+
+                <!-- DASHBOARD GRID -->
+                <div class="dashboard-grid">
+
+                    <!-- SCHEDULE -->
+                    <article class="card schedule-card">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">TODAY</span>
+                                <h3>Class Schedule</h3>
+                            </div>
+
+                            <button class="icon-btn small" data-page="timetable">
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+                        </div>
+
+                        <div class="schedule-list">
+
+                            <div class="schedule-item current">
+                                <div class="schedule-time">
+                                    <strong>09:00</strong>
+                                    <span>AM</span>
+                                </div>
+
+                                <div class="schedule-line">
+                                    <i></i>
+                                </div>
+
+                                <div class="schedule-content">
+                                    <span class="subject-code">BCS 301</span>
+                                    <strong>Data Structures</strong>
+                                    <small>
+                                        <svg><use href="#i-map"></use></svg>
+                                        Room 204 · Dr. Ravi Sharma
+                                    </small>
+                                </div>
+
+                                <span class="live-badge">NOW</span>
+                            </div>
+
+                            <div class="schedule-item">
+                                <div class="schedule-time">
+                                    <strong>11:00</strong>
+                                    <span>AM</span>
+                                </div>
+
+                                <div class="schedule-line">
+                                    <i></i>
+                                </div>
+
+                                <div class="schedule-content">
+                                    <span class="subject-code">BCS 302</span>
+                                    <strong>Computer Architecture</strong>
+                                    <small>
+                                        <svg><use href="#i-map"></use></svg>
+                                        Room 301 · Dr. Aman Singh
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="schedule-item">
+                                <div class="schedule-time">
+                                    <strong>01:00</strong>
+                                    <span>PM</span>
+                                </div>
+
+                                <div class="schedule-line">
+                                    <i></i>
+                                </div>
+
+                                <div class="schedule-content">
+                                    <span class="subject-code">BCS 303</span>
+                                    <strong>Discrete Structures</strong>
+                                    <small>
+                                        <svg><use href="#i-map"></use></svg>
+                                        Room 108 · Dr. Rohit Sharma
+                                    </small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ATTENDANCE -->
+                    <article class="card attendance-mini-card">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">ACADEMICS</span>
+                                <h3>Attendance</h3>
+                            </div>
+
+                            <button class="icon-btn small" data-page="attendance">
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+                        </div>
+
+                        <div class="attendance-overview">
+
+                            <div class="progress-ring" style="--progress:84">
+                                <div>
+                                    <strong>84%</strong>
+                                    <span>Overall</span>
+                                </div>
+                            </div>
+
+                            <div class="attendance-summary">
+                                <div>
+                                    <span class="status-dot good"></span>
+                                    <div>
+                                        <strong>Good standing</strong>
+                                        <small>Keep it above 75%</small>
+                                    </div>
+                                </div>
+
+                                <div class="attendance-stat">
+                                    <strong>48</strong>
+                                    <span>Classes attended</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mini-bars">
+                            <div>
+                                <span>Data Structures</span>
+                                <strong>86%</strong>
+                            </div>
+                            <div class="bar">
+                                <i style="width:86%"></i>
+                            </div>
+
+                            <div>
+                                <span>COA</span>
+                                <strong>78%</strong>
+                            </div>
+                            <div class="bar">
+                                <i style="width:78%"></i>
+                            </div>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ASSIGNMENTS -->
+                    <article class="card assignments-mini-card">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">TO DO</span>
+                                <h3>Assignments</h3>
+                            </div>
+
+                            <button class="text-btn" data-page="assignments">
+                                View all
+                            </button>
+                        </div>
+
+                        <div class="mini-assignment">
+
+                            <div class="assignment-icon">
+                                <svg><use href="#i-book"></use></svg>
+                            </div>
+
+                            <div>
+                                <strong>Binary Trees & Graphs</strong>
+                                <span>Data Structures</span>
+                            </div>
+
+                            <time>Tomorrow</time>
+
+                        </div>
+
+                        <div class="mini-assignment">
+
+                            <div class="assignment-icon">
+                                <svg><use href="#i-book"></use></svg>
+                            </div>
+
+                            <div>
+                                <strong>CPU Pipeline Report</strong>
+                                <span>Computer Architecture</span>
+                            </div>
+
+                            <time>8 Sep</time>
+
+                        </div>
+
+                        <div class="mini-assignment">
+
+                            <div class="assignment-icon">
+                                <svg><use href="#i-book"></use></svg>
+                            </div>
+
+                            <div>
+                                <strong>Logic Problem Set</strong>
+                                <span>Discrete Structures</span>
+                            </div>
+
+                            <time>12 Sep</time>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- NOTICE -->
+                    <article class="card notice-mini-card">
+
+                        <div class="card-header">
+                            <div>
+                                <span class="eyebrow">CAMPUS</span>
+                                <h3>Latest Notices</h3>
+                            </div>
+
+                            <button class="text-btn" data-page="notices">
+                                View all
+                            </button>
+                        </div>
+
+                        <div class="notice-mini">
+
+                            <span class="notice-category important">
+                                Important
+                            </span>
+
+                            <strong>
+                                Mid-semester examination schedule released
+                            </strong>
+
+                            <small>
+                                Today · Academic Office
+                            </small>
+
+                        </div>
+
+                        <div class="notice-mini">
+
+                            <span class="notice-category event">
+                                Event
+                            </span>
+
+                            <strong>
+                                Registrations open for Annual Tech Fest
+                            </strong>
+
+                            <small>
+                                3 Sep · Student Council
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 TIMETABLE
+            ================================================= -->
+            <section id="page-timetable" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">ACADEMICS</span>
+                        <h1>Timetable</h1>
+                        <p>Your weekly academic schedule.</p>
+                    </div>
+
+                    <button class="primary-small">
+                        + Add Class
+                    </button>
+                </div>
+
+                <div class="week-selector" id="weekSelector">
+                    <button data-day="Monday">Mon <span>1</span></button>
+                    <button data-day="Tuesday">Tue <span>2</span></button>
+                    <button class="selected" data-day="Wednesday">Wed <span>3</span></button>
+                    <button data-day="Thursday">Thu <span>4</span></button>
+                    <button data-day="Friday">Fri <span>5</span></button>
+                    <button data-day="Saturday">Sat <span>6</span></button>
+                </div>
+
+                <div class="timetable-layout">
+
+                    <div class="timetable-main">
+
+                        <div class="timetable-day-header">
+                            <div>
+                                <span class="eyebrow">WEDNESDAY</span>
+                                <h2>Today's Classes</h2>
+                            </div>
+
+                            <span class="today-pill">Today</span>
+                        </div>
+
+                        <div class="timeline">
+
+                            <div class="timeline-item active-class">
+                                <div class="timeline-time">
+                                    <strong>09:00</strong>
+                                    <span>10:00 AM</span>
+                                </div>
+
+                                <div class="timeline-track">
+                                    <span></span>
+                                </div>
+
+                                <div class="timeline-card purple-card">
+                                    <div>
+                                        <span>BCS 301 · 3 CREDITS</span>
+                                        <h3>Data Structures</h3>
+                                        <p>Dr. Ravi Sharma · Room 204</p>
+                                    </div>
+
+                                    <span class="class-status">Current</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-time">
+                                    <strong>11:00</strong>
+                                    <span>12:00 PM</span>
+                                </div>
+
+                                <div class="timeline-track">
+                                    <span></span>
+                                </div>
+
+                                <div class="timeline-card blue-card">
+                                    <div>
+                                        <span>BCS 302 · 3 CREDITS</span>
+                                        <h3>Computer Architecture & Organization</h3>
+                                        <p>Dr. Aman Singh · Room 301</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-time">
+                                    <strong>01:00</strong>
+                                    <span>02:00 PM</span>
+                                </div>
+
+                                <div class="timeline-track">
+                                    <span></span>
+                                </div>
+
+                                <div class="timeline-card green-card">
+                                    <div>
+                                        <span>BCS 303 · 3 CREDITS</span>
+                                        <h3>Discrete Structures & Theory of Logic</h3>
+                                        <p>Dr. Rohit Sharma · Room 108</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <aside class="timetable-side card">
+
+                        <span class="eyebrow">THIS WEEK</span>
+                        <h3>Weekly Overview</h3>
+
+                        <div class="week-stat">
+                            <strong>18</strong>
+                            <span>Total classes</span>
+                        </div>
+
+                        <div class="week-stat">
+                            <strong>84%</strong>
+                            <span>Average attendance</span>
+                        </div>
+
+                        <div class="next-class-box">
+                            <span>NEXT CLASS</span>
+                            <strong>Computer Architecture</strong>
+                            <small>Starts at 11:00 AM</small>
+                            <button data-page="subjects">
+                                View subject
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SUBJECTS
+            ================================================= -->
+            <section id="page-subjects" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">ACADEMICS</span>
+                        <h1>My Subjects</h1>
+                        <p>Track your courses, teachers and academic progress.</p>
+                    </div>
+
+                    <button class="outline-btn">
+                        Current Semester
+                    </button>
+                </div>
+
+                <div class="subject-grid" id="subjectGrid"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ATTENDANCE
+            ================================================= -->
+            <section id="page-attendance" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">ACADEMICS</span>
+                        <h1>Attendance</h1>
+                        <p>Stay on top of your attendance.</p>
+                    </div>
+                </div>
+
+                <div class="attendance-top-grid">
+
+                    <div class="card attendance-big-card">
+
+                        <div class="attendance-big-ring" style="--progress:84">
+                            <div>
+                                <strong>84%</strong>
+                                <span>Overall</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="eyebrow">CURRENT STATUS</span>
+                            <h2>Good Standing</h2>
+                            <p>
+                                You are comfortably above the minimum
+                                attendance requirement.
+                            </p>
+
+                            <div class="attendance-numbers">
+                                <div>
+                                    <strong>48</strong>
+                                    <span>Present</span>
+                                </div>
+
+                                <div>
+                                    <strong>9</strong>
+                                    <span>Absent</span>
+                                </div>
+
+                                <div>
+                                    <strong>57</strong>
+                                    <span>Total</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="card attendance-rule-card">
+
+                        <span class="eyebrow">REQUIREMENT</span>
+                        <h3>Minimum Attendance</h3>
+
+                        <div class="requirement-number">
+                            75%
+                        </div>
+
+                        <div class="requirement-line">
+                            <span>Your attendance</span>
+                            <strong>+9%</strong>
+                        </div>
+
+                        <div class="bar large">
+                            <i style="width:84%"></i>
+                        </div>
+
+                        <small>
+                            You can miss approximately 5 more classes
+                            and remain above 75%.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">BREAKDOWN</span>
+                        <h2>Subject-wise Attendance</h2>
+                    </div>
+                </div>
+
+                <div class="attendance-subjects" id="attendanceSubjects"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ASSIGNMENTS
+            ================================================= -->
+            <section id="page-assignments" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">ACADEMICS</span>
+                        <h1>Assignments</h1>
+                        <p>Manage everything you need to submit.</p>
+                    </div>
+
+                    <button class="primary-small" id="addAssignment">
+                        + Add Assignment
+                    </button>
+                </div>
+
+                <div class="assignment-tabs" id="assignmentTabs">
+                    <button class="active" data-filter="all">
+                        All <span>5</span>
+                    </button>
+
+                    <button data-filter="upcoming">
+                        Upcoming <span>2</span>
+                    </button>
+
+                    <button data-filter="due">
+                        Due Soon <span>1</span>
+                    </button>
+
+                    <button data-filter="completed">
+                        Completed <span>2</span>
+                    </button>
+                </div>
+
+                <div class="assignment-list" id="assignmentList"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 NOTICES
+            ================================================= -->
+            <section id="page-notices" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">CAMPUS UPDATES</span>
+                        <h1>Notice Board</h1>
+                        <p>Important announcements from your campus.</p>
+                    </div>
+
+                    <button class="outline-btn">
+                        <svg><use href="#i-filter"></use></svg>
+                        Filter
+                    </button>
+                </div>
+
+                <div class="notice-filters" id="noticeFilters">
+
+                    <button class="active" data-category="All">
+                        All
+                    </button>
+
+                    <button data-category="Academic">
+                        Academic
+                    </button>
+
+                    <button data-category="Exam">
+                        Exam
+                    </button>
+
+                    <button data-category="Event">
+                        Event
+                    </button>
+
+                    <button data-category="General">
+                        General
+                    </button>
+
+                    <button data-category="Important">
+                        Important
+                    </button>
+
+                </div>
+
+                <div class="notice-list" id="noticeList"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 EVENTS
+            ================================================= -->
+            <section id="page-events" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT LIFE</span>
+                        <h1>Campus Events</h1>
+                        <p>Discover what's happening around campus.</p>
+                    </div>
+
+                    <button class="outline-btn">
+                        Calendar View
+                    </button>
+                </div>
+
+                <div class="event-feature">
+
+                    <div class="event-feature-copy">
+
+                        <span class="event-tag">FEATURED EVENT</span>
+
+                        <h2>Campus Tech Fest 2026</h2>
+
+                        <p>
+                            Three days of hackathons, workshops,
+                            technology showcases and student innovation.
+                        </p>
+
+                        <div class="event-meta-row">
+                            <span>
+                                <svg><use href="#i-calendar"></use></svg>
+                                18 September
+                            </span>
+
+                            <span>
+                                <svg><use href="#i-map"></use></svg>
+                                Main Auditorium
+                            </span>
+                        </div>
+
+                        <button class="hero-btn" data-event="Campus Tech Fest 2026">
+                            View Event
+                            <svg><use href="#i-arrow"></use></svg>
+                        </button>
+
+                    </div>
+
+                    <div class="event-art">
+                        <div class="event-orbit"></div>
+                        <div class="event-cube">OS</div>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">UPCOMING</span>
+                        <h2>More Events</h2>
+                    </div>
+                </div>
+
+                <div class="event-grid" id="eventGrid"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CAMPUS
+            ================================================= -->
+            <section id="page-campus" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">EXPLORE</span>
+                        <h1>Campus</h1>
+                        <p>Your digital campus guide.</p>
+                    </div>
+                </div>
+
+                <div class="campus-layout">
+
+                    <div class="campus-map card">
+
+                        <div class="map-header">
+                            <div>
+                                <span class="eyebrow">CAMPUS MAP</span>
+                                <h2>Explore Campus</h2>
+                            </div>
+
+                            <span class="map-live">
+                                ● Live
+                            </span>
+                        </div>
+
+                        <div class="campus-map-area">
+
+                            <div class="road road-a"></div>
+                            <div class="road road-b"></div>
+                            <div class="road road-c"></div>
+
+                            <div class="map-building library"
+                                 data-location="Library">
+                                <span>LIBRARY</span>
+                            </div>
+
+                            <div class="map-building labs"
+                                 data-location="Labs">
+                                <span>LABS</span>
+                            </div>
+
+                            <div class="map-building admin"
+                                 data-location="Admin Block">
+                                <span>ADMIN</span>
+                            </div>
+
+                            <div class="map-building canteen"
+                                 data-location="Canteen">
+                                <span>CANTEEN</span>
+                            </div>
+
+                            <div class="map-building hostel"
+                                 data-location="Hostel">
+                                <span>HOSTEL</span>
+                            </div>
+
+                            <div class="map-building auditorium"
+                                 data-location="Auditorium">
+                                <span>AUDITORIUM</span>
+                            </div>
+
+                            <div class="map-ground">
+                                SPORTS
+                            </div>
+
+                            <div class="map-pin pin-one">
+                                <svg><use href="#i-pin"></use></svg>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <aside class="location-panel card">
+
+                        <span class="eyebrow">IMPORTANT PLACES</span>
+                        <h3>Campus Directory</h3>
+
+                        <div class="location-list">
+
+                            <button data-location="Library">
+                                <span class="location-icon purple">
+                                    <svg><use href="#i-book"></use></svg>
+                                </span>
+
+                                <div>
+                                    <strong>Library</strong>
+                                    <small>Block A · 2 min away</small>
+                                </div>
+
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+
+                            <button data-location="Labs">
+                                <span class="location-icon blue">
+                                    <svg><use href="#i-grid"></use></svg>
+                                </span>
+
+                                <div>
+                                    <strong>Computer Labs</strong>
+                                    <small>Block B · 4 min away</small>
+                                </div>
+
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+
+                            <button data-location="Canteen">
+                                <span class="location-icon orange">
+                                    <svg><use href="#i-grid"></use></svg>
+                                </span>
+
+                                <div>
+                                    <strong>Canteen</strong>
+                                    <small>Central Plaza · 3 min away</small>
+                                </div>
+
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+
+                            <button data-location="Hostel">
+                                <span class="location-icon green">
+                                    <svg><use href="#i-home"></use></svg>
+                                </span>
+
+                                <div>
+                                    <strong>Hostel</strong>
+                                    <small>North Campus · 7 min away</small>
+                                </div>
+
+                                <svg><use href="#i-arrow"></use></svg>
+                            </button>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PROFILE
+            ================================================= -->
+            <section id="page-profile" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">ACCOUNT</span>
+                        <h1>Profile</h1>
+                        <p>Your student information.</p>
+                    </div>
+
+                    <button class="outline-btn">
+                        Edit Profile
+                    </button>
+                </div>
+
+                <div class="profile-layout">
+
+                    <div class="card profile-main">
+
+                        <div class="profile-cover"></div>
+
+                        <div class="profile-avatar-large">
+                            AP
+                        </div>
+
+                        <div class="profile-main-info">
+
+                            <div>
+                                <span class="eyebrow">STUDENT</span>
+                                <h2>Aditya Pratap Singh</h2>
+                                <p>B.Tech Computer Science & Engineering</p>
+                            </div>
+
+                            <span class="verified-badge">
+                                Active Student
+                            </span>
+
+                        </div>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-details">
+
+                            <div>
+                                <span>Semester</span>
+                                <strong>3rd Semester</strong>
+                            </div>
+
+                            <div>
+                                <span>Batch</span>
+                                <strong>2025–2029</strong>
+                            </div>
+
+                            <div>
+                                <span>Student ID</span>
+                                <strong>BCS-2025-031</strong>
+                            </div>
+
+                            <div>
+                                <span>College</span>
+                                <strong>Campus University</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <aside class="card academic-profile-card">
+
+                        <span class="eyebrow">ACADEMIC PROFILE</span>
+                        <h3>Current Semester</h3>
+
+                        <div class="profile-score">
+                            <strong>8.4</strong>
+                            <span>CGPA</span>
+                        </div>
+
+                        <div class="profile-stat-row">
+                            <span>Subjects</span>
+                            <strong>4</strong>
+                        </div>
+
+                        <div class="profile-stat-row">
+                            <span>Attendance</span>
+                            <strong>84%</strong>
+                        </div>
+
+                        <div class="profile-stat-row">
+                            <span>Credits</span>
+                            <strong>14</strong>
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SETTINGS
+            ================================================= -->
+            <section id="page-settings" class="page">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">PREFERENCES</span>
+                        <h1>Settings</h1>
+                        <p>Customize your Campus OS experience.</p>
+                    </div>
+                </div>
+
+                <div class="settings-layout">
+
+                    <aside class="settings-menu">
+                        <button class="active">Appearance</button>
+                        <button>Notifications</button>
+                        <button>Account</button>
+                        <button>Privacy</button>
+                        <button>About Campus OS</button>
+                    </aside>
+
+
+                    <div class="settings-content">
+
+                        <div class="settings-section">
+
+                            <div class="settings-section-heading">
+                                <div>
+                                    <span class="eyebrow">APPEARANCE</span>
+                                    <h2>Choose your theme</h2>
+                                    <p>
+                                        Select the visual style that feels
+                                        right for you.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <!-- FOUR THEME CARDS -->
+                            <div class="theme-grid" id="themeGrid">
+
+                                <button class="theme-card"
+                                        data-theme-choice="light">
+
+                                    <div class="theme-preview preview-light">
+                                        <div class="preview-sidebar"></div>
+                                        <div class="preview-content">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <i></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="theme-info">
+                                        <div>
+                                            <strong>Minimal Light</strong>
+                                            <small>Clean & Modern</small>
+                                        </div>
+
+                                        <span class="theme-radio"></span>
+                                    </div>
+
+                                </button>
+
+
+                                <button class="theme-card"
+                                        data-theme-choice="dark">
+
+                                    <div class="theme-preview preview-dark">
+                                        <div class="preview-sidebar"></div>
+                                        <div class="preview-content">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <i></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="theme-info">
+                                        <div>
+                                            <strong>Dark Mode</strong>
+                                            <small>Neon & Futuristic</small>
+                                        </div>
+
+                                        <span class="theme-radio"></span>
+                                    </div>
+
+                                </button>
+
+
+                                <button class="theme-card"
+                                        data-theme-choice="pastel">
+
+                                    <div class="theme-preview preview-pastel">
+                                        <div class="preview-sidebar"></div>
+                                        <div class="preview-content">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <i></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="theme-info">
+                                        <div>
+                                            <strong>Pastel</strong>
+                                            <small>Soft & Friendly</small>
+                                        </div>
+
+                                        <span class="theme-radio"></span>
+                                    </div>
+
+                                </button>
+
+
+                                <button class="theme-card"
+                                        data-theme-choice="classic">
+
+                                    <div class="theme-preview preview-classic">
+                                        <div class="preview-sidebar"></div>
+                                        <div class="preview-content">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <i></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="theme-info">
+                                        <div>
+                                            <strong>Classic</strong>
+                                            <small>Academic & Elegant</small>
+                                        </div>
+
+                                        <span class="theme-radio"></span>
+                                    </div>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="settings-section">
+
+                            <div class="settings-row">
+                                <div>
+                                    <strong>Notifications</strong>
+                                    <p>Receive important campus updates.</p>
+                                </div>
+
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-row">
+                                <div>
+                                    <strong>Class reminders</strong>
+                                    <p>Remind me before my next class.</p>
+                                </div>
+
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-row">
+                                <div>
+                                    <strong>Assignment reminders</strong>
+                                    <p>Get notified about upcoming deadlines.</p>
+                                </div>
+
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span></span>
+                                </label>
+                            </div>
+
+                        </div>
+
+
+                        <div class="about-card">
+
+                            <div class="about-logo">
+                                <div class="brand-mark">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <strong>Campus OS</strong>
+                                <p>
+                                    Your Campus. One OS.
+                                </p>
+                                <small>
+                                    Front-end student project prototype · v1.0
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav">
+
+        <button class="active" data-page="home">
+            <svg><use href="#i-home"></use></svg>
+            <span>Home</span>
+        </button>
+
+        <button data-page="timetable">
+            <svg><use href="#i-calendar"></use></svg>
+            <span>Classes</span>
+        </button>
+
+        <button data-page="assignments">
+            <svg><use href="#i-check"></use></svg>
+            <span>Tasks</span>
+        </button>
+
+        <button data-page="events">
+            <svg><use href="#i-calendar"></use></svg>
+            <span>Events</span>
+        </button>
+
+        <button data-page="profile">
+            <svg><use href="#i-user"></use></svg>
+            <span>Profile</span>
+        </button>
+
+    </nav>
+
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="notification-overlay" id="notificationOverlay"></div>
+
+    <aside class="notification-panel" id="notificationPanel">
+
+        <div class="panel-header">
+            <div>
+                <span class="eyebrow">UPDATES</span>
+                <h2>Notifications</h2>
+            </div>
+
+            <button class="icon-btn" id="closeNotifications">
+                <svg><use href="#i-close"></use></svg>
+            </button>
+        </div>
+
+        <button class="mark-all" id="markAllRead">
+            Mark all as read
+        </button>
+
+        <div id="notificationList" class="notification-list"></div>
+
+    </aside>
+
+
+    <!-- GLOBAL MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+
+        <div class="modal" id="modal">
+
+            <button class="modal-close" id="modalClose">
+                <svg><use href="#i-close"></use></svg>
+            </button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
